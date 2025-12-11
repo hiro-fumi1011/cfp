@@ -65,7 +65,7 @@ gem 'devise'
 gem 'cloudinary'
 gem 'carrierwave', '~> 3.0'
 gem 'dotenv-rails'
-gem "simple_calendar", "~> 2.0"
+gem "simple_calendar", "~> 3.1"
 gem 'sass-rails', '>= 6'
 
 group :production do
