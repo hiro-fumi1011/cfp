@@ -1,0 +1,19 @@
+<%= form_for @tweet do |f| %>
+   <div class = "field">
+     <%= f.label :作品名 %>
+     <%= f.text_field :title, :size => 30 %>
+    </div>
+
+    <div class = "field">
+     <%= f.label :作品概要 %>
+     <%= f.text_area :name, :size => "30x2" %>
+    </div>
+
+    <div class = "field">
+     <%= f.label :投稿日 %>
+     <%= f.date_select :address, {discard: true} %>
+    </div>
+
+     <%= f.submit "編集する" %>
+    
+<% end %>

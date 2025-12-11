@@ -1,0 +1,28 @@
+<h1>CFP</h1>
+<h3>新規投稿ページ</h3>
+<%= form_for @tweet do |f| %>
+    
+    <div class = "field">
+     <%= f.label :作品名 %>
+     <%= f.text_field :title, :size => 30 %>
+    </div>
+
+    <div class = "field">
+     <%= f.label :作品概要 %>
+     <%= f.text_area :name, :size => "30x2" %>
+    </div>
+
+    <div class = "field">
+     <%= f.label :投稿日 %>
+     <%= f.date_select :address, {discard: true} %>
+    </div>
+
+    <%= f.label :video %>
+      <%= f.file_field :video %>
+    </div>
+
+
+    <%= f.submit "投稿する" %>
+<% end %>
+
+<%= link_to "TOPに戻る", tweets_path %>

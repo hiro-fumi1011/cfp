@@ -1,0 +1,99 @@
+<h1>users#show</h1>
+<p>名前 : <%= @user.name %></p>
+<p>メールアドレス : <%= @user.email %></p>
+<p>プロフィール : <%= @user.profile %></p>
+
+<% if current_user.id == @user.id %>
+  <%= link_to "編集する", edit_user_registration_path %>
+<% end %>
+
+<% if @user.image.attached? %>
+     <%= image_tag  @user.image, size: '250x200'%>
+<% end %>
+
+<div class="container">
+  <div class="row">
+    <div class="col-12 text-center title">
+      <h1>マイページ</h1>
+    </div>
+    <div class="col-12 mt-3 text-center content">
+      <div>
+        <label><strong>名前：</strong></label>
+        <p style="display:inline;"><%= @user.name %></p>
+      </div>
+      <div>
+        <label><strong>メールアドレス：</strong></label>
+        <p style="display:inline;"><%= @user.email %></p>
+      </div>
+      <div class="col-12 mt-3 text-center mx-auto">
+        <h3>予約一覧</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">予約日</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @user_reservations.each do |user_reservation| %>
+              <td>
+                <%= user_reservation.day %>
+                <%= user_reservation.time %>              
+              </td>
+              <td>
+               <%= link_to '削除',reservation_path(user_reservation), data: {turbo_method: :delete,turbo_confirm: "削除してよろしいですか？"} %>
+              </td>
+            </tr>             
+            <% end %>
+            <% if @user_reservations.blank? %>
+              <tr>
+                <td>予約はありません。</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-12 mt-3 text-center mx-auto">
+        <h3>予約履歴</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">予約日</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @visit_historys.each do |visit_history| %>
+              <tr>
+                <td>
+                  <%= visit_history.day %>
+                  <%= visit_history.time %>              
+                </td>
+              </tr>
+            <% end %>
+            <% if @visit_historys.blank? %>
+              <tr>
+                <td>予約履歴はありません。</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<h2>ユーザーの投稿一覧</h2>
+<% @user.tweets.each do |t| %>
+  <%= t.user.name %>
+  <%= t.title %>
+<% end %>
+
+<h2>ユーザーがいいねした投稿一覧</h2>
+<% @user.liked_tweets.each do |t| %>
+  <%= t.user.name %>
+  <%= t.title %>
+<% end %>
+
+<%= link_to "予約管理", reservations_path %>
+<%= link_to "Tweet一覧に戻る", tweets_path %>
